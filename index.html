@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 Form Builder</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="previewBtn">👁️ Preview</button>
+                <button class="btn btn-secondary" id="exportBtn">📤 Export</button>
+                <button class="btn btn-secondary" id="importBtn">📥 Import</button>
+                <button class="btn btn-danger" id="resetBtn">🔄 Reset</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Form Fields</h3>
+                <div class="field-list">
+                    <div class="field-item" draggable="true" data-type="text">
+                        <span class="icon">📝</span>
+                        <span>Text Input</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="email">
+                        <span class="icon">📧</span>
+                        <span>Email Input</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="password">
+                        <span class="icon">🔒</span>
+                        <span>Password</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="number">
+                        <span class="icon">🔢</span>
+                        <span>Number</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="textarea">
+                        <span class="icon">📄</span>
+                        <span>Textarea</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="select">
+                        <span class="icon">📋</span>
+                        <span>Dropdown</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="radio">
+                        <span class="icon">🔘</span>
+                        <span>Radio Buttons</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="checkbox">
+                        <span class="icon">☑️</span>
+                        <span>Checkboxes</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="date">
+                        <span class="icon">📅</span>
+                        <span>Date Picker</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="file">
+                        <span class="icon">📎</span>
+                        <span>File Upload</span>
+                    </div>
+                    <div class="field-item" draggable="true" data-type="submit">
+                        <span class="icon">✅</span>
+                        <span>Submit Button</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="form-preview">
+                <div class="form-container" id="formContainer">
+                    <div class="empty-state">
+                        <p>🎯 Drag and drop fields here to build your form</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Field</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Label</label>
+                    <input type="text" id="fieldLabel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Placeholder</label>
+                    <input type="text" id="fieldPlaceholder" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="fieldRequired">
+                        Required Field
+                    </label>
+                </div>
+                <div class="form-group hidden" id="optionsGroup">
+                    <label>Options (one per line)</label>
+                    <textarea id="fieldOptions" class="form-control" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
